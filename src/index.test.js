@@ -2,10 +2,8 @@ import { capitalize, reverseString, calculator, caesarCipher, analyzeArray} from
 
 test('expect first letter to be Uppercase', () => {
     expect(capitalize('word')).toBe('Word')
-});
-
-test('expect string to be reversed', () => {
     expect(reverseString("hello")).toBe("olleh");
+    expect(reverseString("Odin Project")).toBe("tcejorP nidO");
 });
 
 test('expect calculator object add method to return correct values', () => {
