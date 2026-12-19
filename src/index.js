@@ -32,16 +32,29 @@ function caesarCipher(str, shiftFactor) {
     let result = ""
 
     for (const char of strCharacters) {
-        const code = char.charCodeAt(0)
+        let code = char.charCodeAt(0)
 
         if (code >= 65 && code <= 90) {
+            let shiftedCode = code + shiftFactor
             
+            if (shiftedCode > 90) {
+                shiftedCode -= 26
+                //Previously result += String.fromCharCode(shiftedCode) was here too making duplications in result cause both execute, remove it
+            }
+            result += String.fromCharCode(shiftedCode)
+
         } else if (code >= 97 && code <= 122) {
+            let upperShiftCode = code + shiftFactor
 
+            if (upperShiftCode > 122) {
+                upperShiftCode -= 26
+            } 
+            result += String.fromCharCode(upperShiftCode)
         } else {
-
+            result += String.fromCharCode(code)
         }
     }
+    return result
 }
 
 export { capitalize, reverseString, calculator, caesarCipher}

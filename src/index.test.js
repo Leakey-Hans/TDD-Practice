@@ -28,5 +28,11 @@ test('expect caesarCipher to wrap around', () => {
     expect(caesarCipher("xyz", 3)).toBe('abc')
 });
 
-test('expect')
+test('expect caesarCipher to preserve cases', () => {
+    expect(caesarCipher('HeLLo', 3)).toBe('KhOOr');
+});
+
+test('expect caesarCipher to preserve punctuation', () => {
+    expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!');
+});
 
