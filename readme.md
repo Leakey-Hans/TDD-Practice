@@ -67,6 +67,6 @@ This project is part of [The Odin Project – JavaScript Curriculum](https://www
 
 ### Something worth Mentioning
 
-[^cipher]: The `caesarCipher` function currently handles shift factors from `1` to `26`. Larger shifts (such as `70`) would require wrapping around using modulo (`shift % 26`) or repeatedly subtracting `26`, though the current implementation passes all stipulated tests.
+The caesarCipher function currently handles shift factors from 1 to 26. Larger shifts (such as 70) would require wrapping around using modulo shift % 26 or repeatedly subtracting 26, though the current implementation passes all stipulated tests.
 
 
