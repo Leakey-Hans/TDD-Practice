@@ -1,4 +1,4 @@
-import { capitalize, reverseString, calculator, caesarCipher} from "./index.js";
+import { capitalize, reverseString, calculator, caesarCipher, analyzeArray} from "./index.js";
 
 test('expect first letter to be Uppercase', () => {
     expect(capitalize('word')).toBe('Word')
@@ -36,3 +36,29 @@ test('expect caesarCipher to preserve punctuation', () => {
     expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!');
 });
 
+test('expect analyzeArray to return object as in example', () => {
+    expect(analyzeArray([1,8,3,4,2,6])).toEqual({
+        average: 4,
+        min: 1,
+        max: 8,
+        length: 6
+    });
+});
+
+test('expect analyzeArray to return with different values', () => {
+    expect(analyzeArray([10, 20, 30])).toEqual({
+        average: 20,
+        min: 10,
+        max: 30,
+        length: 3
+    });
+});
+
+test('handles negative numbers', () => {
+    expect(analyzeArray([-5, -2, -10, -1])).toEqual({
+        average: -4.5,
+        min: -10,
+        max: -1,
+        length: 4
+    });
+});

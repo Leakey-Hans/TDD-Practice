@@ -57,4 +57,21 @@ function caesarCipher(str, shiftFactor) {
     return result
 }
 
-export { capitalize, reverseString, calculator, caesarCipher}
+function analyzeArray(array) {
+    const length = array.length
+    const sumAll = array.reduce((acc, cur) => {
+        return acc + cur
+    }, 0)
+    const average = sumAll / length
+    const min = Math.min(...array)
+    const max = Math.max(...array)
+
+    return {
+        average: average,
+        min: min,
+        max: max,
+        length: length
+    }
+}
+
+export { capitalize, reverseString, calculator, caesarCipher, analyzeArray}
